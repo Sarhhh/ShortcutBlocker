@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Based on CwithW/MiuiPadMeta (GPL-3.0) — see NOTICE.
 package com.example.shortcutblocker;
 
 import android.content.ComponentName;

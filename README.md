@@ -30,9 +30,12 @@
 - 前台包名：`ActivityTaskManager.getService().getFocusedRootTaskInfo().topActivity.getPackageName()`（200ms 短缓存）。
 - 设置界面：WebView 加载原 KernelSU WebUI 的 index.html，`addJavascriptInterface(..., "ksu")` 模拟 `window.ksu`（exec 走 su、getPackagesInfo、toast、隐藏桌面图标）。
 
-## 参考
+## 许可与致谢
 
-- [CwithW/MiuiPadMeta](https://github.com/CwithW/MiuiPadMeta) — 早期 MIUI/Android12 的 Meta 键与 Alt-Tab hook 思路
+本项目以 **GNU General Public License v3.0（GPL-3.0）** 发布，见 `LICENSE` 与 `NOTICE`。
+
+本项目的 hook 思路参考并基于 [CwithW/MiuiPadMeta](https://github.com/CwithW/MiuiPadMeta)（GPL-3.0，Copyright (C) CwithW）：
+在 HyperOS4 上重新实现了 hook 链路，并增加了白名单设置界面。详见 `NOTICE`。
 
 ## 状态
 

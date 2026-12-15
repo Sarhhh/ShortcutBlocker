@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 package com.example.shortcutblocker;
 
 import android.annotation.SuppressLint;
@@ -157,4 +158,3 @@ public class SettingsActivity extends Activity {
         });
     }
 }
-

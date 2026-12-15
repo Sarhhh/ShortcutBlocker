@@ -1,0 +1,15 @@
+ShortcutBlocker
+Copyright (C) 2026 Sarhhh
+
+This project is licensed under the GNU General Public License v3.0
+(SPDX-License-Identifier: GPL-3.0-only). See LICENSE for the full text.
+
+It is based in part on CwithW/MiuiPadMeta:
+    https://github.com/CwithW/MiuiPadMeta
+    Copyright (C) CwithW
+    Licensed under the GNU General Public License v3.0.
+
+Changes made from MiuiPadMeta:
+- Reimplemented in Java for HyperOS 4 / Android 17 (new KeyGestureController
+  / PhoneWindowManager hook points; per-app foreground whitelist).
+- Added a WebView settings UI and APK packaging changes.
