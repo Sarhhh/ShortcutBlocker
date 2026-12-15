@@ -1,0 +1,7 @@
+# Local build artifacts
+**/build/
+**/*.keystore
+**/*.log
+*.pyc
+__pycache__/
+.thumbs/
