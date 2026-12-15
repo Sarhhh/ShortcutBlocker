@@ -5,6 +5,7 @@
     android:versionName="1.0">
 
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="28" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
 
     <application
         android:label="ShortcutBlocker"
@@ -13,5 +14,21 @@
         <meta-data android:name="xposeddescription" android:value="Block system keyboard shortcuts when a whitelisted app is in foreground" />
         <meta-data android:name="xposedminversion" android:value="93" />
         <meta-data android:name="xposedscope" android:resource="@array/xposedscope" />
+        <activity
+            android:name=".SettingsActivity"
+            android:label="ShortcutBlocker 设置"
+            android:exported="true"
+            android:theme="@android:style/Theme.Material.NoActionBar" />
+        <activity-alias
+            android:name=".SettingsLauncher"
+            android:targetActivity=".SettingsActivity"
+            android:exported="true"
+            android:enabled="true"
+            android:label="ShortcutBlocker">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
     </application>
 </manifest>

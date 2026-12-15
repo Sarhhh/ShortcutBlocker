@@ -1,4 +1,4 @@
-package com.example.shortcutblocker.settings;
+package com.example.shortcutblocker;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -32,7 +32,7 @@ import java.net.URLDecoder;
  * ShortcutBlocker 设置：直接复用原 KernelSU WebUI 的 index.html（assets/index.html），
  * 用 WebView + 一个 js bridge 模拟原 KernelSU 的 window.ksu 对象。
  */
-public class MainActivity extends Activity {
+public class SettingsActivity extends Activity {
     private WebView web;
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -131,19 +131,19 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void toast(final String text) {
-            runOnUiThread(new Runnable() { public void run() { Toast.makeText(MainActivity.this, text, Toast.LENGTH_SHORT).show(); } });
+            runOnUiThread(new Runnable() { public void run() { Toast.makeText(SettingsActivity.this, text, Toast.LENGTH_SHORT).show(); } });
         }
 
         @JavascriptInterface
         public boolean isDesktopVisible() {
-            int st = getPackageManager().getComponentEnabledSetting(new ComponentName(getPackageName(), getPackageName() + ".Launcher"));
+            int st = getPackageManager().getComponentEnabledSetting(new ComponentName(getPackageName(), getPackageName() + ".SettingsLauncher"));
             return st != PackageManager.COMPONENT_ENABLED_STATE_DISABLED;
         }
 
         @JavascriptInterface
         public void setDesktopVisible(boolean visible) {
             getPackageManager().setComponentEnabledSetting(
-                    new ComponentName(getPackageName(), getPackageName() + ".Launcher"),
+                    new ComponentName(getPackageName(), getPackageName() + ".SettingsLauncher"),
                     visible ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED : PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
                     PackageManager.DONT_KILL_APP);
             toast(visible ? "桌面图标已显示" : "已隐藏桌面图标（可从系统设置→应用→ShortcutBlocker 设置→打开）");
@@ -157,3 +157,4 @@ public class MainActivity extends Activity {
         });
     }
 }
+
