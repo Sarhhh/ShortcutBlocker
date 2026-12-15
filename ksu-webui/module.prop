@@ -1,6 +1,0 @@
-id=shortcut_blocker_ui
-name=ShortcutBlocker 白名单 WebUI
-version=v1.0.0
-versionCode=10000
-author=ShortcutBlocker
-description=ShortcutBlocker 的 KernelSU WebUI：勾选应用后，该应用在前台时屏蔽系统快捷键（Win/Meta、Alt+Tab）。配置保存到 /data/adb/shortcut_blocker/config.txt，LSPosed ShortcutBlocker 模块约 1 秒内读取。
