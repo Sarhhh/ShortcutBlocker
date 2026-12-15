@@ -9,7 +9,6 @@
 |---|---|
 | `lsposed/` | 唯一 APK 的源码：LSPosed 模块 `com.example.shortcutblocker` + `SettingsActivity`（WebView 设置界面）+ `assets/index.html` |
 | `release/ShortcutBlocker.apk` | 已签名、可安装的同一个 APK（LSPosed 模块 + 设置界面） |
-| `docs/hook_design.md` | HyperOS4 快捷键拦截链路静态分析 |
 | `lsposed/REPORT.md` | 实现、安装、验证报告 |
 
 ## 用法（一个 APK）
@@ -31,7 +30,6 @@
 - 保底：`BaseMiuiPhoneWindowManager.interceptKeyBeforeDispatching` → `false`；`PhoneWindowManager.interceptKeyBeforeDispatching` → `false`；`BaseMiuiPhoneWindowManager.handleMetaKey` → `null`。
 - 前台包名：`ActivityTaskManager.getService().getFocusedRootTaskInfo().topActivity.getPackageName()`（200ms 短缓存）。
 - 设置界面：WebView 加载原 KernelSU WebUI 的 index.html，`addJavascriptInterface(..., "ksu")` 模拟 `window.ksu`（exec 走 su、getPackagesInfo、toast、隐藏桌面图标）。
-- 详见 `docs/hook_design.md`。
 
 ## 参考
 
