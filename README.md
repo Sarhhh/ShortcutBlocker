@@ -8,12 +8,11 @@
 | 目录 | 说明 |
 |---|---|
 | `lsposed/` | 唯一 APK 的源码：LSPosed 模块 `com.example.shortcutblocker` + `SettingsActivity`（WebView 设置界面）+ `assets/index.html` |
-| `release/ShortcutBlocker.apk` | 已签名、可安装的同一个 APK（LSPosed 模块 + 设置界面） |
 | `lsposed/REPORT.md` | 实现、安装、验证报告 |
 
 ## 用法（一个 APK）
 
-1. 安装 `release/ShortcutBlocker.apk`；LSPosed 启用，**作用域勾「系统框架 / system」**，重启。
+1. 从 GitHub **Releases → 最新版 → Assets** 下载并安装 `ShortcutBlocker.apk`；LSPosed 启用，**作用域勾「系统框架 / system」**，重启。
 2. 桌面会出现 **ShortcutBlocker** 图标（`com.example.shortcutblocker/.SettingsLauncher` → `.SettingsActivity`）；点开就是原来的白名单 WebUI 页面。
    - 首次打开允许「获取已安装的应用信息」；首次保存 KernelSU 请求超级用户 → 允许（只用来写 config）。
    - 搜索/显示系统应用/全选/清空/刷新、勾选应用 → 保存，约 1 秒生效，无需重启。
