@@ -1,14 +1,8 @@
-# ShortcutBlocker 设置 App
+# ShortcutBlocker 设置 App (WebView)
 
-`com.example.shortcutblocker.settings` — 白名单设置界面（独立 APK，不需要 KernelSU WebUI）。
+`com.example.shortcutblocker.settings` — 独立 APK，完全复用原 KernelSU WebUI 的 index.html（assets/index.html，深色卡片式界面），不再需要 KernelSU WebUI 模块。
 
-- `src/com/example/shortcutblocker/settings/MainActivity.java`：列表（搜索/显示系统应用）、勾选、保存、`不在桌面显示（隐藏桌面图标）`。
-- `AndroidManifest.xml`：MainActivity（无 launcher filter）+ `.Launcher` activity-alias（桌面入口，可被程序禁用）。
-- `release/ShortcutBlockerSettings.apk`：已签名的构建产物。
-
-功能：
-- `保存` 通过 `su -c` 写 `/data/adb/shortcut_blocker/config.txt`，并同步 `/data/system/shortcut_blocker_config.txt`、`/data/local/tmp/shortcut_blocker_config.txt`（644 system:system，供 system_server 读）。
-- 勾选「不在桌面显示（隐藏桌面图标）」= 禁用 `.Launcher` activity-alias（`PackageManager.setComponentEnabledSetting`）；隐藏后可用 `adb shell am start -n com.example.shortcutblocker.settings/.MainActivity` 或 系统设置→应用→ShortcutBlocker 设置→打开 重新进入。
-- 首次打开需要允许「获取已安装的应用信息」权限；首次保存会请求 KernelSU 超级用户（仅用于写 config 文件）。
-
-构建：javac 编译 → D8 生成 classes.dex → aapt2 link（`-I framework-res.apk`）→ 加 dex → jarsigner。产物为 `release/ShortcutBlockerSettings.apk`。
+- WebView + `addJavascriptInterface(..., "ksu")` 模拟 KernelSU 的 window.ksu：exec(command, options, cbName)（走 su）、getPackagesInfo(namesJson)、toast、isDesktopVisible/setDesktopVisible。
+- 原 WebUI 的界面/功能完整保留：搜索、显示系统应用、全选/清空/刷新、应用图标、点击保存；另外在工具栏同款式加了「不在桌面显示（隐藏桌面图标）」复选框（禁用 .Launcher activity-alias）。
+- 保存：su 写 /data/adb/shortcut_blocker/config.txt，并镜像 /data/system/ /data/local/tmp（644 system:system，供 system_server 读）。
+- 首次打开需允许「获取已安装的应用信息」；首次保存需 KernelSU 允许超级用户（只用于写 config）。
