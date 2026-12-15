@@ -18,7 +18,12 @@
             android:name=".SettingsActivity"
             android:label="ShortcutBlocker 设置"
             android:exported="true"
-            android:theme="@android:style/Theme.Material.NoActionBar" />
+            android:theme="@android:style/Theme.Material.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="de.robv.android.xposed.category.MODULE_SETTINGS" />
+            </intent-filter>
+        </activity>
         <activity-alias
             android:name=".SettingsLauncher"
             android:targetActivity=".SettingsActivity"
